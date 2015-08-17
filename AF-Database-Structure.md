@@ -1,8 +1,8 @@
 ### Overview
 
-This section describes the logical structure of the AF database (HighAssetDB) created by our code examples. This orientation will set the context of subsequent code-specific discussions in later sections.
+This section describes the logical structure of the AF database created by our code examples. This orientation will set the context of subsequent code-specific discussions in later sections.
 
-HighAssetDB contains four levels:
+The AF database contains four levels:
 
 1. Root
 2. SubTree
