@@ -11,7 +11,7 @@ HighAssetDB contains four levels:
 
 There is one root element and multiple elements at each of the lower levels. The root can contain multiple child SubTree elements. Each SubTree element can contain multiple child Branch elements, and each Branch element can contain multiple child Leaf elements.
 
-### Leaf
+### Leaf Elements
 
 Leaf elements are created from element templates. There is a base leaf element template. It contains the following attribute templates:
 
@@ -36,7 +36,7 @@ Leaf elements are created from one of the derived Leaf element templates.
 
 One important constraint is that all Leaf elements under one Branch share the same derived Leaf element template. 
 
-### SubTree and Branch
+### SubTree and Branch Elements
 
 SubTree/Branch elements are created from SubTree/Branch element templates. Each SubTree/Branch element template contains two attribute templates:
 
@@ -44,3 +44,17 @@ SubTree/Branch elements are created from SubTree/Branch element templates. Each 
 2. Threshold (static attribute)
 
 `Rollup Sum` represents the rolled up sum of all Leaf `Value` attributes underneath the containing element. `Threshold` is used in Calculation Engine and described later in that section.
+
+### Naming Conventions
+
+Leaf elements are named following the convention: "Leaf_<Sin or Rand><0000000ID>". `ID` is the value of the `ID` element attribute. Leading zeros are added until there are 8 digits in the name. Examples include Leaf_Rand00000051, Leaf_Sin00000101, and so forth.
+
+SubTree and Branch elements are named following the convention: "<SubTree or Branch><0000000ID>". 'ID' here is the unique identifier for the SubTree or Branch Element. Examples include SubTree00000003, Branch00000006, and so forth.
+
+### Asset Structure
+
+The database structure is slightly more detailed than described thus far, but we are almost done.
+
+SubTree, Branch, and Leaf elements are grouped into "container elements". These container elements are directly part of the AF database's root elements collection, as shown below.
+
+
