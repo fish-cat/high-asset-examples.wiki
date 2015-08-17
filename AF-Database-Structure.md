@@ -55,9 +55,9 @@ SubTree/Branch elements are created from SubTree/Branch element templates. Each 
 
 ### Naming Conventions
 
-Leaf elements are named following the convention: "Leaf_\<Sin or Rand>\<0000000ID>". `ID` is the value of the `ID` element attribute. Leading zeros are added until there are 8 digits in the name. Examples include Leaf_Rand00000051, Leaf_Sin00000101, and so forth.
+Leaf elements are named following the convention: _Leaf_\<Sin or Rand>\<0000000ID>_. `ID` is the value of the `ID` element attribute. Leading zeros are added until there are 8 digits in the name. Examples include Leaf_Rand00000051, Leaf_Sin00000101, and so forth.
 
-SubTree and Branch elements are named following the convention: "\<SubTree or Branch>\<0000000ID>". `ID` here is the unique identifier for the SubTree or Branch Element. Examples include SubTree00000003, Branch00000006, and so forth.
+SubTree and Branch elements are named following the convention: _\<SubTree or Branch>\<0000000ID>_. `ID` here is the unique identifier for the SubTree or Branch Element. Examples include SubTree00000003, Branch00000006, and so forth.
 
 ### Asset Structure
 
