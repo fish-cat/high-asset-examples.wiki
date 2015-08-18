@@ -1,4 +1,4 @@
-### Overview
+## Overview
 
 This section describes the logical structure of the AF database created by our code examples. This orientation will set the context of subsequent code-specific discussions in later sections.
 
@@ -13,7 +13,7 @@ The AF database contains four element levels:
 
 There is one root element and multiple elements at each of the lower levels. The root can contain multiple child SubTree elements. Each SubTree element can contain multiple child Branch elements, and each Branch element can contain multiple child Leaf elements.
 
-### Leaf Elements
+## Leaf Elements
 
 Leaf elements are created from element templates. There is a base Leaf element template. It contains the following attribute templates:
 
@@ -38,11 +38,9 @@ These behaviors are set via the PI Point DR's ConfigString by setting location c
 
 Leaf elements are created from one of the derived Leaf element templates.
 
-```
-Note: One important constraint is that all Leaf elements under one Branch share the same derived Leaf element template.
-``` 
+**Note:** One important constraint is that all Leaf elements under one Branch share the same derived Leaf element template.
 
-### SubTree and Branch Elements
+## SubTree and Branch Elements
 
 SubTree/Branch elements are created from SubTree/Branch element templates. Each SubTree/Branch element template contains two attribute templates:
 
@@ -53,13 +51,25 @@ SubTree/Branch elements are created from SubTree/Branch element templates. Each 
 
 `Rollup Sum` represents the rolled up sum of all Leaf `Value` attributes underneath the containing element. `Threshold` is used in Calculation Engine and described later in that section.
 
-### Naming Conventions
+## Naming Conventions
 
-Leaf elements are named following the convention: _Leaf_\<Sin or Rand>\<0000000ID>_. `ID` is the value of the `ID` element attribute. Leading zeros are added until there are 8 digits in the name. Examples include Leaf_Rand00000051, Leaf_Sin00000101, and so forth.
+Leaf elements are named following the convention: 
 
-SubTree and Branch elements are named following the convention: _\<SubTree or Branch>\<0000000ID>_. `ID` here is the unique identifier for the SubTree or Branch Element. Examples include SubTree00000003, Branch00000006, and so forth.
+```
+Leaf_<Sin or Rand><0000000ID> 
+```
 
-### Asset Structure
+`ID` is the value of the `ID` element attribute. Leading zeros are added until there are 8 digits in the name. Examples include Leaf_Rand00000051, Leaf_Sin00000101, and so forth.
+
+SubTree and Branch elements are named following the convention:
+
+```
+<SubTree or Branch><0000000ID>
+```
+
+`ID` here is the unique identifier for the SubTree or Branch Element. Examples include SubTree00000003, Branch00000006, and so forth.
+
+## Asset Structure
 
 The database structure is slightly more detailed than described thus far, but we are almost done.
 
