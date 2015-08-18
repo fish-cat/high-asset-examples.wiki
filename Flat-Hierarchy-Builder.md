@@ -45,9 +45,15 @@ The following AF objects are created.
 - AF attribute templates
 - Container element to hold Leaf elements
 
+### AF database
+
 If the AF database already exists, the user is prompted if the database should be overwritten.
 
+### AF enumeration set
+
 An enumeration set is created based on the default Modes digital state set on the PI Data Archive, which is used by the default CDM158 from the PI Random Interface. The `Status` attribute of Leaf elements uses this enumeration set and behaves similar to CDM158.
+
+### AF element and attribute templates
 
 The AF element templates created are:
 
@@ -57,9 +63,13 @@ The AF element templates created are:
 - Derived Leaf (Random)
 - Derived Leaf (Sinusoid)
 
+#### SubTree and Branch element templates
+
 The SubTree element template contains one attribute template `Rollup Sum` representing the rolled up sums of Leaf `Value` attributes.
 
 The Branch element template contains two attribute templates: a `Rollup Sum` and a `Threshold`. The latter is used in Calculation Engine and described in that section.
+
+#### Base Leaf element template
 
 The base Leaf element template contains the following attribute templates:
 
@@ -69,7 +79,7 @@ The base Leaf element template contains the following attribute templates:
 - Status (PI Point DR)
 - Value (PI Point DR)
 
-`ID` is an integer representing a unique identifier for the Leaf element. `SubTree` and `Branch` are integer types representing the SubTree and Branch under which the Leaf element belongs. `Status` is an enumeration type and its PI Point DR is configured to mimic the behavior of CDM158. The initial ConfigString is:
+`ID` is an integer representing a unique identifier for the Leaf element. `SubTree` and `Branch` are integer types representing the SubTree and Branch under which the Leaf element belongs. `Status` is an enumeration type and its PI Point DR is configured to mimic the behavior of CDM158. The template ConfigString is:
 
 ```
 \\SERVER\HighAsset_%Element%_Mode;ptclassname=classic;pointtype=digital;digitalset=modes;pointsource=R;location1=0;location4=3;location5=1
@@ -77,13 +87,15 @@ The base Leaf element template contains the following attribute templates:
 
 `Value` is a numeric type representing a dynamic attribute of the element.
 
-The derived Random Leaf element overrides the `Value` attribute of its base template. This attribute is configured as a PI Point DR belonging to the Random class of PI Points under the PI Random Interface (such as the default point CDT158). The initial ConfigString is:
+#### Derived Leaf element templates
+
+The derived **Random** Leaf element overrides the `Value` attribute of its base template. This attribute is configured as a PI Point DR belonging to the Random class of PI Points under the PI Random Interface (such as the default point CDT158). The template ConfigString is:
 
 ```
 \\SERVER\HighAsset_%Element%_Random;ptclassname=classic;pointtype=float32;pointsource=R;location1=0;location4=3;location5=1
 ```
 
-The derived Sinusoid Leaf element overrides the `Value` attribute of its base template. This attribute is configured as a PI Point DR belonging to the Sinusoid class of PI Points under the PI Random Interface (such as the default point SINUSOID). The initial ConfigString is:
+The derived **Sinusoid** Leaf element overrides the `Value` attribute of its base template. This attribute is configured as a PI Point DR belonging to the Sinusoid class of PI Points under the PI Random Interface (such as the default point SINUSOID). The template ConfigString is:
 
 ```
 \\SERVER\HighAsset_%Element%_Sinusoid;ptclassname=classic;pointtype=float32;pointsource=R;location1=0;location4=3;location5=0
@@ -91,3 +103,6 @@ The derived Sinusoid Leaf element overrides the `Value` attribute of its base te
 
 Other than the PI Point name, the difference between the ConfigStrings above between Random and Sinusoid templates is the `location5` code: 1 for Random and 0 for Sinusoid.
 
+### Container element
+
+Finally, a container element called `LeafElements` is created in the databases root elements collection. All of the additions above are checked in before proceeding.
