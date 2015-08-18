@@ -10,7 +10,7 @@ This section describes the logic of the Flat Hierarchy Builder example and demon
 Flat Hierarchy Builder performs the following operations:
 
 1. **Read configuration.**
-2. **Bootstrap AF database.** Create an AF database, element templates, and a container element to hold the Leaf elements.
+2. **Setup AF database.** Create an AF database, element templates, and a container element to hold the Leaf elements.
 3. **Construct Leaf elements.** Create the elements and sets their attribute values.
 4. **Create PI Points.** Use the attribute template configuration of PI Point Data References to set point attributes.
 
@@ -35,7 +35,7 @@ The following static classes store the configuration settings.
 - TreeConfig
 - BuilderConfig
 
-## 2. Bootstrap AF database.
+## 2. Setup AF database
 
 The following AF objects are created.
 
@@ -124,3 +124,5 @@ Now, we have the information needed to create our element. First, we acquire a l
 Next, the ConfigStrings for the `Mode` and `Value` are updated. Specifically, we set the `location2` attribute in the PI Point DR configuration. We choose random values for `location2`. For `Mode` and random-type `Value` attributes, `location2` sets a scaling factor that limits the value change size. For sinusoid-type `Value` attributes, it sets the number of cycles per day for the sine wave.
 
 **Important:** To set the actual ConfigString, we use [`AFAttribute.SetConfigStrings()`](https://techsupport.osisoft.com/Documentation/PI-AF-SDK/html/M_OSIsoft_AF_Asset_AFAttribute_SetConfigStrings.htm), which does not require a checkout and checkin of the parent element. This improves performance because we are not at risk of checking out an element that had just been previously checked in under the database lock.
+
+
