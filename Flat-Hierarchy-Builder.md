@@ -63,13 +63,13 @@ The AF element templates created are:
 - Derived Leaf (Random)
 - Derived Leaf (Sinusoid)
 
-#### SubTree and Branch element templates
+##### SubTree and Branch element templates
 
 The SubTree element template contains one attribute template `Rollup Sum` representing the rolled up sums of Leaf `Value` attributes.
 
 The Branch element template contains two attribute templates: a `Rollup Sum` and a `Threshold`. The latter is used in Calculation Engine and described in that section.
 
-#### Base Leaf element template
+##### Base Leaf element template
 
 The base Leaf element template contains the following attribute templates:
 
@@ -87,7 +87,7 @@ The base Leaf element template contains the following attribute templates:
 
 `Value` is a numeric type representing a dynamic attribute of the element.
 
-#### Derived Leaf element templates
+##### Derived Leaf element templates
 
 The derived **Random** Leaf element overrides the `Value` attribute of its base template. This attribute is configured as a PI Point DR belonging to the Random class of PI Points under the PI Random Interface (such as the default point CDT158). The template ConfigString is:
 
