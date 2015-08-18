@@ -1,0 +1,1 @@
+This section describes the logic of the Flat Hierarchy Builder example and demonstrates several recommended AF SDK usage patterns.
