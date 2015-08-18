@@ -11,7 +11,7 @@ Flat Hierarchy Builder performs the following operations:
 
 1. **Read configuration.**
 2. **Bootstrap AF database.** Create an AF database, element templates, and a container element to hold the Leaf elements.
-3. **Construct Leaf elements.** Creates the elements and sets their attribute values.
+3. **Construct Leaf elements.** Create the elements and sets their attribute values.
 4. **Create PI Points.** Use the attribute template configuration of PI Point Data References to set point attributes.
 
 The following sections describes these steps in more detail.
