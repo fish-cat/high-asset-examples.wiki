@@ -106,3 +106,14 @@ Other than the PI Point name, the difference between the ConfigStrings above bet
 ### Container element
 
 Finally, a container element called `LeafElements` is created in the databases root elements collection. All of the additions above are checked in before proceeding.
+
+## Construct Leaf elements
+
+We adopt a multi-threaded strategy for creating elements, but ensure that locks are used when adding to the Leaf element collection. 
+
+We initialize a `Parallel.For` loop from `i = 1 to No. Leaf elements`, where `i` is the value of the Leaf's `ID` attribute. We constrain the degrees of parallelism using the `MaxDegreeOfParallelism`. 
+
+Given the Leaf ID, we calculate the corresponding SubTree and Branch ID's using `GetID()`. We assign these ID's in "sequential order". For instance, if we had 10 SubTrees, 10 Branches per SubTree, and 10 Leaves per Branch, then the Leaf element with Leaf ID 524 would reside under SubTree with ID 5 and Branch with ID 2. These assignments can be made concurrently on different threads.
+
+From the Leaf ID, we also construct the element name and determine the appropriate element template (Random or Sinusoid) via `GetElementCreationInfo()`. To decide between Random or Sinusoid, we again simply assign them by sequential order. Ordering the Branches by ascending Branch ID, the first Branch will contain only Sinusoid element templates, the second will contain Random, the third Sinusoid, and so forth. `Leaf ID = 1` belongs to the first branch, `Leaf ID = No. Leaves per Branch + 1` belongs to the second, etc. This assignment is made on multiple threads since only knowledge of the Leaf ID is needed to determine the template assignment.
+
