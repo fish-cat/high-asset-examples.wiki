@@ -36,3 +36,58 @@ The following static classes store the configuration settings.
 - BuilderConfig
 
 ## 2. Bootstrap AF database.
+
+The following AF objects are created.
+
+- AF database
+- AF enumeration set
+- AF element templates
+- AF attribute templates
+- Container element to hold Leaf elements
+
+If the AF database already exists, the user is prompted if the database should be overwritten.
+
+An enumeration set is created based on the default Modes digital state set on the PI Data Archive, which is used by the default CDM158 from the PI Random Interface. The `Status` attribute of Leaf elements uses this enumeration set and behaves similar to CDM158.
+
+The AF element templates created are:
+
+- SubTree
+- Branch
+- Base Leaf
+- Derived Leaf (Random)
+- Derived Leaf (Sinusoid)
+
+The SubTree element template contains one attribute template `Rollup Sum` representing the rolled up sums of Leaf `Value` attributes.
+
+The Branch element template contains two attribute templates: a `Rollup Sum` and a `Threshold`. The latter is used in Calculation Engine and described in that section.
+
+The base Leaf element template contains the following attribute templates:
+
+- ID (static attribute)
+- SubTree (static attribute)
+- Branch (static attribute)
+- Status (PI Point DR)
+- Value (PI Point DR)
+
+`ID` is an integer representing a unique identifier for the Leaf element. `SubTree` and `Branch` are integer types representing the SubTree and Branch under which the Leaf element belongs. `Status` is an enumeration type and its PI Point DR is configured to mimic the behavior of CDM158. The initial ConfigString is:
+
+```
+\\SERVER\HighAsset_%Element%_Mode;ptclassname=classic;pointtype=digital;digitalset=modes;pointsource=R;location1=0;location4=3;location5=1
+```
+
+`Value` is a numeric type representing a dynamic attribute of the element.
+
+The derived Random Leaf element overrides the `Value` attribute of its base template. This attribute is configured as a PI Point DR belonging to the Random class of PI Points under the PI Random Interface (such as the default point CDT158). The initial ConfigString is:
+
+```
+\\SERVER\HighAsset_%Element%_Random;ptclassname=classic;pointtype=float32;pointsource=R;location1=0;location4=3;location5=1
+```
+
+The derived Sinusoid Leaf element overrides the `Value` attribute of its base template. This attribute is configured as a PI Point DR belonging to the Sinusoid class of PI Points under the PI Random Interface (such as the default point SINUSOID). The initial ConfigString is:
+
+```
+\\SERVER\HighAsset_%Element%_Sinusoid;ptclassname=classic;pointtype=float32;pointsource=R;location1=0;location4=3;location5=0
+```
+
+Other than the PI Point name, the difference between the ConfigStrings above between Random and Sinusoid templates is the `location5` code: 1 for Random and 0 for Sinusoid.
+
