@@ -119,9 +119,8 @@ From the Leaf ID, we also construct the element name and determine the appropria
 
 Now, we have the information needed to create our element. First, we acquire a lock `AFContext.DbLock`. Next, we add a Leaf element to the `LeafElements` elements collection, passing in the element name and template.  Concurrent writes to an element collection are not thread-safe and hence, a lock is used. Next, we set the value of static attributes `ID`, `SubTree`, and `Branch`. We increase a `counter` variable that keeps track of the number of pending element checkins. Once we reach a limit `NumPerCheckIn`, we check in the changes. The database lock is released afterward.
 
-**Important:** We are using `AFCheckedOutMode.ObjectsCheckedOutThisSession`. This is because our multi-threading pattern allows one thread to check in elements on another thread's behalf.
+**Important:** We are using [`AFCheckedOutMode.ObjectsCheckedOutThisSession`](https://techsupport.osisoft.com/Documentation/PI-AF-SDK/html/T_OSIsoft_AF_AFCheckedOutMode.htm). This is because our multi-threading pattern allows one thread to check in elements on another thread's behalf.
 
 Next, the ConfigStrings for the `Mode` and `Value` are updated. Specifically, we set the `location2` attribute in the PI Point DR configuration. We choose random values for `location2`. For `Mode` and random-type `Value` attributes, `location2` sets a scaling factor that limits the value change size. For sinusoid-type `Value` attributes, it sets the number of cycles per day for the sine wave.
 
 **Important:** To set the actual ConfigString, we use [`AFAttribute.SetConfigStrings()`](https://techsupport.osisoft.com/Documentation/PI-AF-SDK/html/M_OSIsoft_AF_Asset_AFAttribute_SetConfigStrings.htm), which does not require a checkout and checkin of the parent element. This improves performance because we are not at risk of checking out an element that had just been previously checked in under the database lock.
-
