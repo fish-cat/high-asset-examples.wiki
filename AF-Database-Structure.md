@@ -42,14 +42,9 @@ Leaf elements are created from one of the derived Leaf element templates.
 
 ## SubTree and Branch Elements
 
-SubTree/Branch elements are created from SubTree/Branch element templates. Each SubTree/Branch element template contains two attribute templates:
+SubTree/Branch elements are created from SubTree/Branch element templates. Both SubTree and Branch element templates contain a `Rollup Sum` attribute template. `Rollup Sum` represents the rolled up sum of all Leaf `Value` attributes underneath the containing element. 
 
-```
-1. Rollup Sum (PI Point DR)
-2. Threshold (static attribute)
-```
-
-`Rollup Sum` represents the rolled up sum of all Leaf `Value` attributes underneath the containing element. `Threshold` is used in Calculation Engine and described later in that section.
+The Branch element template additional contains a `Theshold` attribute template. `Threshold` is used in Calculation Engine and described later in that section.
 
 ## Naming Conventions
 
