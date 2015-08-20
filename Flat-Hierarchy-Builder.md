@@ -107,7 +107,7 @@ Other than the PI Point name, the difference between the ConfigStrings above bet
 
 Finally, a container element called `LeafElements` is created in the databases root elements collection. All of the additions above are checked in before proceeding.
 
-## Construct Leaf elements
+## 3. Construct Leaf elements
 
 We adopt a multi-threaded strategy for creating elements, but ensure that locks are used when adding to the Leaf element collection. 
 
@@ -124,5 +124,23 @@ Now, we have the information needed to create our element. First, we acquire a l
 Next, the ConfigStrings for the `Mode` and `Value` are updated. Specifically, we set the `location2` attribute in the PI Point DR configuration. We choose random values for `location2`. For `Mode` and random-type `Value` attributes, `location2` sets a scaling factor that limits the value change size. For sinusoid-type `Value` attributes, it sets the number of cycles per day for the sine wave.
 
 **Important:** To set the actual ConfigString, we use [`AFAttribute.SetConfigStrings()`](https://techsupport.osisoft.com/Documentation/PI-AF-SDK/html/M_OSIsoft_AF_Asset_AFAttribute_SetConfigStrings.htm), which does not require a checkout and checkin of the parent element. This improves performance because we are not at risk of checking out an element that had just been previously checked in under the database lock.
+
+## 4. Create PI Points
+
+At this point, we have PI Point DR's with a ConfigString of the following form:
+
+```
+\\SERVER\HighAsset_%Element%_<Random|Sinusoid>;ptattribute1=value1;ptattribute2=value2 ...
+```
+
+In general, we could have other substitution parameters other than %Element%.
+
+To create PI Points using this ConfigString template, we would normally call one of the (AFDataReference.CreateConfig())[https://techsupport.osisoft.com/Documentation/PI-AF-SDK/html/Overload_OSIsoft_AF_Asset_AFDataReference_CreateConfig.htm] overloads. However, this method is inefficient for our use case because it will check out and in each AF element one at a time. For a high asset count AF database, this will be inefficient.
+
+Therefore, we will write a custom implementation of `CreateConfig()` that resolves the substitution parameters, creates the PI Points, and updates the ConfigString by stripping off the semi-colon separated key-value pairs - all without performing check outs and check ins.
+
+Furthermore, we can parallelize this process, splitting the input elements collection into chunks of size `BuilderConf.PointsChunkSize` and operating on each chunk concurrently if possible.
+
+For each chunk, we call `ElementCreator.CreateorUpdatePIPointDataReference()`, which is our custom implementation of AF SDK's `CreateConfig()`. Let's take a closer look at this method.
 
 
