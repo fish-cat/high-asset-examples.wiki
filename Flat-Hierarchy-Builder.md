@@ -135,7 +135,7 @@ At this point, we have PI Point DR's with a ConfigString of the following form:
 
 In general, we could have other substitution parameters other than %Element%.
 
-To create PI Points using this ConfigString template, we would normally call one of the (AFDataReference.CreateConfig())[https://techsupport.osisoft.com/Documentation/PI-AF-SDK/html/Overload_OSIsoft_AF_Asset_AFDataReference_CreateConfig.htm] overloads. However, this method is inefficient for our use case because it will check out and in each AF element one at a time. For a high asset count AF database, this will be inefficient.
+To create PI Points using this ConfigString template, we would normally call one of the [AFDataReference.CreateConfig()](https://techsupport.osisoft.com/Documentation/PI-AF-SDK/html/Overload_OSIsoft_AF_Asset_AFDataReference_CreateConfig.htm) overloads. However, this method is inefficient for our use case because it will check out and in each AF element one at a time. For a high asset count AF database, this will be inefficient.
 
 Therefore, we will write a custom implementation of `CreateConfig()` that resolves the substitution parameters, creates the PI Points, and updates the ConfigString by stripping off the semi-colon separated key-value pairs - all without performing check outs and check ins.
 
