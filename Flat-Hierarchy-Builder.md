@@ -9,7 +9,7 @@ This section describes the logic of the Flat Hierarchy Builder example and demon
 
 Flat Hierarchy Builder performs the following operations:
 
-1. **Read configuration.**
+1. **Read configuration.** This is stored in app.config.
 2. **Setup AF database.** Create an AF database, element templates, and a container element to hold the Leaf elements.
 3. **Construct Leaf elements.** Create the elements and sets their attribute values.
 4. **Create PI Points.** Use the attribute template configuration of PI Point Data References to set point attributes.
