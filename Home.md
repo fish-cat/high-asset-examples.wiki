@@ -1,15 +1,15 @@
-The High Asset Examples repository provides examples for using AF SDK within the context of large AF databases. Several recommended usage patterns are demonstrated, such as:
+The High Asset Examples repository provides a complete code walk-through for using AF SDK within the context of large AF databases. Recommended AF SDK usage patterns are demonstrated, such as:
 
 - Using bulk operations
-- Minimizing checkouts/checkins
+- Minimizing checkouts and checkins
 - Multi-threading when possible
 
-As these usage patterns are generally applicable, these examples are relevant for small and moderate-sized databases as well.
+Since these usage patterns are generally applicable, these examples are relevant for small and moderate-sized AF databases as well.
 
-Based on a sample AF database, three specific examples are provided:
+Three specific examples are provided within the context of a sample AF database:
 
 1. Flat Structure Builder
 2. Hierarchy Builder
 3. Calculation Engine
 
-The next section describes the logical structure of the sample AF database.
+The next section describes the sample AF database structure.
